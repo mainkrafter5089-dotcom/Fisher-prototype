@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1a3a4a">
+<title>Рыбалка на Дону — Станица Кременская</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="rotate-overlay">
+  <div class="rotate-box">
+    <div class="rotate-icon">📱</div>
+    <div class="rotate-text">Поверните телефон горизонтально</div>
+  </div>
+</div>
+
+<div id="game-root">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Верхняя панель статуса -->
+  <div id="top-bar">
+    <div class="stat">
+      <span class="stat-icon">🪙</span>
+      <span id="coins-label">0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-icon">⭐</span>
+      <span id="level-label">1</span>
+    </div>
+    <div class="stat bait-stat">
+      <span class="stat-icon">🪱</span>
+      <span id="bait-label">Червь</span>
+    </div>
+    <div id="top-buttons">
+      <button class="top-btn" data-modal="tackle">Снасти</button>
+      <button class="top-btn" data-modal="keepnet">Садок</button>
+      <button class="top-btn" data-modal="shop">Магазин</button>
+      <button class="top-btn" data-modal="encyclopedia">Энциклопедия</button>
+    </div>
+  </div>
+
+  <!-- Индикатор подсказки (как ловить) -->
+  <div id="hint-bar">Тапните по воде, чтобы забросить снасть</div>
+
+  <!-- Правая нижняя зона: кнопка действия и шкала натяжения -->
+  <div id="action-zone">
+    <canvas id="tension-gauge"></canvas>
+    <button id="action-btn">Подсечь</button>
+  </div>
+
+  <!-- Модальное окно -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal-window">
+      <div id="modal-header">
+        <span id="modal-title">Заголовок</span>
+        <button id="modal-close">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Диалог деда Саши -->
+  <div id="grandpa-dialog" class="hidden">
+    <div id="grandpa-window">
+      <div id="grandpa-header">Дед Саша</div>
+      <div id="grandpa-text"></div>
+      <button id="grandpa-close">Понятно</button>
+    </div>
+  </div>
+
+  <!-- Тост-уведомление -->
+  <div id="toast" class="hidden"></div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
